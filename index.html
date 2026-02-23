@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aryan Ghait — CLI Portfolio</title>
+    <meta name="description" content="Terminal-style portfolio for Aryan Ghait (AI/ML & Backend)" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='32' width='32'%3E%3Ctext y='24' x='2' font-size='24'%3E%3E_%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <main class="terminal-wrap">
+      <section class="terminal" role="application" aria-label="CLI Portfolio">
+        <header class="terminal-topbar" aria-hidden="true">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <div class="title">aryan@portfolio: ~</div>
+          <button id="themeToggle" class="theme-toggle" title="Toggle theme">theme</button>
+        </header>
+        <div id="output" class="output" aria-live="polite" aria-atomic="false"></div>
+        <div class="prompt-row">
+          <span class="prompt-label"><span class="user">guest</span>@<span class="host">aryan</span>:<span class="path">~</span>$</span>
+          <input id="cmdline" class="cmdline" type="text" spellcheck="false" aria-label="Command line" autofocus />
+        </div>
+      </section>
+      <noscript>
+        This portfolio requires JavaScript to emulate a terminal. Please enable JavaScript to continue.
+      </noscript>
+    </main>
+    <script defer src="assets/js/cli.js"></script>
+  </body>
+</html>
+
