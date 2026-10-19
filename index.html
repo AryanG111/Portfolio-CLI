@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Aryan Ghait — CLI Portfolio</title>
-    <meta name="description" content="Terminal-style portfolio for Aryan Ghait (AI/ML & Backend)" />
+    <meta name="description" content="Terminal-style engineering portfolio for Aryan Ghait (Backend Systems & Applied AI)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='32' width='32'%3E%3Ctext y='24' x='2' font-size='24'%3E%3E_%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,19 +14,40 @@
   <body>
     <main class="terminal-wrap">
       <section class="terminal" role="application" aria-label="CLI Portfolio">
-        <header class="terminal-topbar" aria-hidden="true">
-          <div class="dot red"></div>
-          <div class="dot yellow"></div>
-          <div class="dot green"></div>
+        <header class="terminal-topbar">
+          <div class="window-controls" role="group" aria-label="Window controls">
+            <button id="winClose" class="dot red" title="Close session (exit)" aria-label="Close session"></button>
+            <button id="winMin" class="dot yellow" title="Minimize window" aria-label="Minimize window"></button>
+            <button id="winMax" class="dot green" title="Maximize / Fullscreen" aria-label="Maximize window"></button>
+          </div>
           <div class="title">aryan@portfolio: ~</div>
           <button id="themeToggle" class="theme-toggle" title="Toggle theme">theme</button>
         </header>
+
         <div id="output" class="output" aria-live="polite" aria-atomic="false"></div>
+
         <div class="prompt-row">
           <span class="prompt-label"><span class="user">guest</span>@<span class="host">aryan</span>:<span class="path">~</span>$</span>
-          <input id="cmdline" class="cmdline" type="text" spellcheck="false" aria-label="Command line" autofocus />
+          <input id="cmdline" class="cmdline" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Command line" autofocus />
         </div>
       </section>
+
+      <!-- Minimized Taskbar Pill -->
+      <div id="minimizedDock" class="minimized-dock" hidden>
+        <span class="dock-dot green"></span>
+        <span class="dock-text">aryan@portfolio: ~ (minimized)</span>
+        <button id="restoreBtn" class="dock-restore-btn" aria-label="Restore Terminal">Restore ↗</button>
+      </div>
+
+      <!-- Closed Session Overlay -->
+      <div id="closedOverlay" class="closed-overlay" hidden>
+        <div class="closed-card">
+          <div class="closed-status">[Process completed - Session closed]</div>
+          <p class="closed-msg">Terminal session terminated.</p>
+          <button id="reopenBtn" class="reopen-btn">↻ Reconnect / Restart Terminal</button>
+        </div>
+      </div>
+
       <noscript>
         This portfolio requires JavaScript to emulate a terminal. Please enable JavaScript to continue.
       </noscript>
@@ -34,4 +55,3 @@
     <script defer src="assets/js/cli.js"></script>
   </body>
 </html>
-
